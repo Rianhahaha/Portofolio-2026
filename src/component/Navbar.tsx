@@ -6,7 +6,12 @@ import React, { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { link } from "fs";
 import Logo from "./Logo";
-import { BriefcaseBusinessIcon, Home, LucideContact2, PaletteIcon } from "lucide-react";
+import {
+  BriefcaseBusinessIcon,
+  Home,
+  LucideContact2,
+  PaletteIcon,
+} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import AnimatedModal from "./modal/AnimatedModal";
 import MainButton from "./button/MainButton";
@@ -56,7 +61,7 @@ export default function Navbar() {
       setIsFadingOut(true);
     }, 2500);
 
-    // 2. Fase Routing: Setelah fade out beres (makan waktu 0.5s), 
+    // 2. Fase Routing: Setelah fade out beres (makan waktu 0.5s),
     // layar udah hitam pekat, baru kita push router di detik ke 3.0.
     setTimeout(() => {
       router.push("/artworks");
@@ -89,44 +94,56 @@ export default function Navbar() {
   }, []);
 
   const isLinkActive = (href: any) => {
-    if (href === '/') {
+    if (href === "/") {
       return pathname === href;
     }
 
     return pathname.startsWith(href);
   };
 
-
   return (
     <>
-      <div className={` top-0 h-[100px]   z-[999]  max-w-full inset-x-0  ${pathname === links[0].href ? "sticky " : " fixed top-auto -bottom-1 md:bottom-auto md:top-0"} global-transition  ${scrolled ? 'w-[calc(100%-2.2rem)] inset-x-[1.1rem]' : 'w-full'}`}>
-        <div className={`absolute hidden md:block  w-full h-[2px] bg-gradient-to-l from-teal-500 via-30% via-teal-500/30 to-transparent z-[99999] top-0 global-transition-slower
-          ${scrolled ? 'opacity-0 ' : 'opacity-100'}
-          `} />
-        <div className={`size-25 justify-center absolute left-1/2 -translate-1/2 
-          ${scrolled && pathname === links[0].href
-            ? 'bottom-[-7rem] bg-gradient-to-b border-t border-teal-300'
-            : 'bottom-[-0.5rem] bg-gradient-to-t border-b border-teal-300'
+      <div
+        className={` top-0 h-[100px]   z-[999]  max-w-full inset-x-0  ${pathname === links[0].href ? "sticky " : " fixed top-auto -bottom-1 md:bottom-auto md:top-0"} global-transition  ${scrolled ? "w-[calc(100%-2.2rem)] inset-x-[1.1rem]" : "w-full"}`}
+      >
+        <div
+          className={`absolute hidden md:block  w-full h-[2px] bg-gradient-to-l from-teal-500 via-30% via-teal-500/30 to-transparent z-[99999] top-0 global-transition-slower
+          ${scrolled ? "opacity-0 " : "opacity-100"}
+          `}
+        />
+        <div
+          className={`size-25 justify-center absolute left-1/2 -translate-1/2 
+          ${
+            scrolled && pathname === links[0].href
+              ? "bottom-[-7rem] bg-gradient-to-b border-t border-teal-300"
+              : "bottom-[-0.5rem] bg-gradient-to-t border-b border-teal-300"
           }  
-          ${pathname !== links[0].href
-            ? scrolled ? 'bottom-[-1.6rem]!' : ''
-            : ''
+          ${
+            pathname !== links[0].href
+              ? scrolled
+                ? "bottom-[-1.6rem]!"
+                : ""
+              : ""
           }
 
-           from-teal-500/50 to-black/10 backdrop-blur-lg  p-5  rounded-full flex md:hidden global-transition`}>
+           from-teal-500/50 to-black/10 backdrop-blur-lg  p-5  rounded-full flex md:hidden global-transition`}
+        >
           <Logo />
         </div>
 
-
         <nav
           className={`relative flex items-center mx-auto px-5 justify-center transition-none md:transition-all duration-1000
-            ${scrolled
-              ? "  bg-black/10 backdrop-blur-xl w-full max-w-7xl  rounded-2xl translate-y-5 h-full border-t-teal-500 md:border-t-transparent border-b-teal-500 border-y "
-              : "  w-full bg-transparent backdrop-blur-xl h-full border-t-2 border-t-teal-500 md:border-t-transparent  border-b-transparent"
+            ${
+              scrolled
+                ? "  bg-black/10 backdrop-blur-xl w-full max-w-7xl  rounded-2xl translate-y-5 h-full border-t-teal-500 md:border-t-transparent border-b-teal-500 border-y "
+                : "  w-full bg-transparent backdrop-blur-xl h-full border-t-2 border-t-teal-500 md:border-t-transparent  border-b-transparent"
             }
-            ${pathname === links[0].href
-              ? scrolled ? 'shape-bottom' : 'shape'
-              : 'shape'
+            ${
+              pathname === links[0].href
+                ? scrolled
+                  ? "shape-bottom"
+                  : "shape"
+                : "shape"
             } 
             
             
@@ -135,27 +152,37 @@ export default function Navbar() {
           <div className="size-50 justify-center absolute left-1/2 -translate-1/2 bottom-[-30px] blur-2xl  bg-teal-500 p-5 rounded-full flex md:hidden" />
           <ul
             className={` 
-              ${scrolled
-                ? 'max-w-2xl '
-                : 'max-w-7xl '} w-full mx-auto  flex items-center justify-between transition-none md:transition-all duration-1000 
-                ${pathname === links[0].href
-                ? scrolled ? "scale-[-1] md:scale-100" : 'scale-[1] '
-                : "scale-[1]"
-              }
+              ${
+                scrolled ? "max-w-2xl " : "max-w-7xl "
+              } w-full mx-auto  flex items-center justify-between transition-none md:transition-all duration-1000 
+                ${
+                  pathname === links[0].href
+                    ? scrolled
+                      ? "scale-[-1] md:scale-100"
+                      : "scale-[1] "
+                    : "scale-[1]"
+                }
               
               `}
           >
             {leftNav.map((link) => (
               <li
                 key={link.name}
-                className={`${isLinkActive(link.href)
-                  ? "text-white text-shadow-[0_0px_4px_rgb(255_255_255)]"
-                  : "opacity-50"
-                  } flex flex-col items-center text-xs md:text-base hover:opacity-100 hover:text-shadow-[0_0px_4px_rgb(255_255_255)] cursor-pointer global-transition`}
+                className={`${
+                  isLinkActive(link.href)
+                    ? "text-white text-shadow-[0_0px_4px_rgb(255_255_255)]"
+                    : "opacity-50"
+                } flex flex-col items-center text-xs md:text-base hover:opacity-100 hover:text-shadow-[0_0px_4px_rgb(255_255_255)] cursor-pointer global-transition`}
               >
-                <Link className="hidden md:block" href={link.href}>{link.icon}</Link>
-                <Link className="hidden md:block" href={link.href}>{link.name}</Link>
-                <Link className="block md:hidden" href={link.href}>{link.icon}</Link>
+                <Link className="hidden md:block" href={link.href}>
+                  {link.icon}
+                </Link>
+                <Link className="hidden md:block" href={link.href}>
+                  {link.name}
+                </Link>
+                <Link className="block md:hidden" href={link.href}>
+                  {link.icon}
+                </Link>
               </li>
             ))}
             <li className="w-12 md:w-50 justify-center flex opacity-0 md:opacity-100">
@@ -163,15 +190,19 @@ export default function Navbar() {
             </li>
 
             {rightNav.map((link) => (
-              <li key={link.name}
-                className={`${isLinkActive(link.href)
-                  ? "text-white text-shadow-[0_0px_4px_rgb(255_255_255)]"
-                  : "opacity-50"
-                  } flex flex-col items-center text-xs md:text-base hover:opacity-100 hover:text-shadow-[0_0px_4px_rgb(255_255_255)] cursor-pointer global-transition`}
-
+              <li
+                key={link.name}
+                className={`${
+                  isLinkActive(link.href)
+                    ? "text-white text-shadow-[0_0px_4px_rgb(255_255_255)]"
+                    : "opacity-50"
+                } flex flex-col items-center text-xs md:text-base hover:opacity-100 hover:text-shadow-[0_0px_4px_rgb(255_255_255)] cursor-pointer global-transition`}
               >
                 {link.href === "/artworks" ? (
-                  <button onClick={(e) => handleMenuClick(e, link.href)} className="flex flex-col items-center cursor-pointer!">
+                  <button
+                    onClick={(e) => handleMenuClick(e, link.href)}
+                    className="flex flex-col items-center cursor-pointer!"
+                  >
                     <span className="hidden md:block">{link.icon}</span>
                     <span className="hidden md:block">{link.name}</span>
                     <span className="block md:hidden">{link.icon}</span>
@@ -194,8 +225,10 @@ export default function Navbar() {
         </nav>
       </div>
 
-      <AnimatedModal isOpen={warningModal} onClose={() => !isTransitioning && setWarningModal(false)}>
-
+      <AnimatedModal
+        isOpen={warningModal}
+        onClose={() => !isTransitioning && setWarningModal(false)}
+      >
         {/* 
           1. LAYER PERTAMA: MODAL KORPORAT -> ZOOM IN
           Saat proceed, ini membesar nutupin layar jadi warna #FFBB03
@@ -203,15 +236,20 @@ export default function Navbar() {
         <motion.div
           animate={isTransitioning ? "proceeding" : "idle"}
           variants={{
-            idle: { outline: 0, scale: 1, backgroundColor: "#0000040", borderRadius: '20px' },
+            idle: {
+              outline: 0,
+              scale: 1,
+              backgroundColor: "#0000040",
+              borderRadius: "20px",
+            },
             proceeding: {
-              outline: '20px',
-              outlineColor: '#000',
-              outlineStyle: 'solid',
+              outline: "20px",
+              outlineColor: "#000",
+              outlineStyle: "solid",
               scale: 25, // Gedein dikit lagi biar aman nutupin sudut layar
               backgroundColor: "#FFBB03",
-              transition: { duration: 1, ease: "easeInOut" } // Jangan kelamaan, 1 detik cukup buat efek kejut
-            }
+              transition: { duration: 1, ease: "easeInOut" }, // Jangan kelamaan, 1 detik cukup buat efek kejut
+            },
           }}
           className="w-full min-w-lg h-full max-h-[25rem] max-w-lg p-8 flex flex-col items-center justify-center text-center bg-gradient-to-tr gap-2 from-white/10 to-transparent border border-teal-500/20"
         >
@@ -220,22 +258,30 @@ export default function Navbar() {
             animate={{ opacity: isTransitioning ? 0 : 1 }}
             className="flex items-center flex-col justify-center"
           >
-            <h2 className="text-2xl font-bold text-cyan-500 mb-4">Content Warning</h2>
-            <p className="text-white/50 mb-8">
-              You are about to enter the Artworks section. This area contains pop-culture illustrations and creative experiments, completely separate from my professional software engineering portfolio.
-            </p>
+            <div className="w-full mb-5">
+              <Logo />
+            </div>
+
+            <h2 className="text-2xl font-bold text-cyan-500 mb-4">
+              Coming Soon...
+            </h2>
+            {/* <p className="text-white/50 mb-8">
+              You are about to enter the Artworks section. This area contains
+              pop-culture illustrations and creative experiments, completely
+              separate from my professional software engineering portfolio.
+            </p> */}
             <div className="flex gap-4 w-full justify-center">
               <MainButton
                 type="button"
-                text={"Take me back"}
+                text={"Back"}
                 onClick={() => setWarningModal(false)}
                 className="bg-none! bg-red-500"
               />
-              <MainButton
+              {/* <MainButton
                 type="button"
                 text={"Proceed"}
                 onClick={handleProceed}
-              />
+              /> */}
             </div>
           </motion.div>
         </motion.div>
@@ -257,29 +303,33 @@ export default function Navbar() {
               initial={{ y: "100%", scale: 1 }}
               animate={{ y: "-10%", scale: 3 }}
               transition={{ duration: 1.5, delay: 0, ease: [0.22, 1, 0.36, 1] }}
-            >
-            </motion.div>
+            ></motion.div>
 
             {/* Layer 2: Yellow Wave */}
             <motion.div
               className="fixed inset-0 w-full rounded-t-full h-[120svh] bg-[#FFBB03] z-[99996] pointer-events-none overflow-hidden"
               initial={{ y: "100%", scale: 1 }}
               animate={{ y: "-10%", scale: 3 }}
-              transition={{ duration: 1.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            >
-            </motion.div>
+              transition={{
+                duration: 1.5,
+                delay: 0.15,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            ></motion.div>
 
             {/* Layer 3: Main Black Overlay */}
             <motion.div
               className="fixed inset-0 w-full rounded-t-full h-[120svh] bg-black z-[99997] pointer-events-none overflow-hidden"
               initial={{ y: "100%", scale: 1 }}
               animate={{ y: "-10%", scale: 3 }}
-              transition={{ duration: 1.5, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                duration: 1.5,
+                delay: 0.3,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
               {/* Pattern dots di background hitam pakai putih biar pop-out */}
             </motion.div>
-
-
 
             {/* =========================================
         FOREGROUND CONTENT (Static Container)
@@ -288,7 +338,10 @@ export default function Navbar() {
             <motion.div
               className="fixed inset-0 w-full h-[100svh] z-[99999] flex flex-col items-center justify-center pointer-events-none"
               // Kunci transisi keluarnya ada di sini:
-              animate={{ opacity: isFadingOut ? 0 : 1, y: isFadingOut ? -10 : 0 }}
+              animate={{
+                opacity: isFadingOut ? 0 : 1,
+                y: isFadingOut ? -10 : 0,
+              }}
               transition={{ duration: 0.5, ease: "easeInOut" }}
             >
               {/* Icon Group */}
@@ -299,7 +352,13 @@ export default function Navbar() {
                   animate={{ x: 0, y: "-4rem", opacity: 1 }}
                   transition={{ duration: 0.6, ease: "easeOut", delay: 1.0 }} // Mulai saat layer hitam udah nutupin tengah layar
                 >
-                  <Image className="w-full object-contain" src="/home/section2/artColored.svg" width={100} height={100} alt="" />
+                  <Image
+                    className="w-full object-contain"
+                    src="/home/section2/artColored.svg"
+                    width={100}
+                    height={100}
+                    alt=""
+                  />
                 </motion.div>
 
                 <motion.div
@@ -308,7 +367,13 @@ export default function Navbar() {
                   animate={{ x: 0, y: "-4rem", rotate: -45, opacity: 1 }}
                   transition={{ duration: 0.5, ease: "easeOut", delay: 1.1 }}
                 >
-                  <Image className="w-full object-contain " src="/home/section2/artColored2.svg" width={100} height={100} alt="" />
+                  <Image
+                    className="w-full object-contain "
+                    src="/home/section2/artColored2.svg"
+                    width={100}
+                    height={100}
+                    alt=""
+                  />
                 </motion.div>
               </div>
 
@@ -322,9 +387,9 @@ export default function Navbar() {
                   visible: {
                     transition: {
                       staggerChildren: 0.05,
-                      delayChildren: 1.3 // Teks nunggu ikon beres muncul
-                    }
-                  }
+                      delayChildren: 1.3, // Teks nunggu ikon beres muncul
+                    },
+                  },
                 }}
               >
                 {"ENTERING ARTWORK...".split("").map((char, index) => (
@@ -335,8 +400,12 @@ export default function Navbar() {
                       visible: {
                         opacity: 1,
                         y: 0,
-                        transition: { type: "spring", stiffness: 400, damping: 15 }
-                      }
+                        transition: {
+                          type: "spring",
+                          stiffness: 400,
+                          damping: 15,
+                        },
+                      },
                     }}
                     className={char === " " ? "mr-4" : "inline-block"}
                   >
@@ -347,9 +416,7 @@ export default function Navbar() {
             </motion.div>
           </>
         )}
-
-      </AnimatedModal >
-
+      </AnimatedModal>
     </>
   );
 }

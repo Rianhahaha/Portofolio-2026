@@ -14,6 +14,7 @@ import {
 import { getPayloadAffiliation } from "@/utils/payloadAffiliations";
 import { getPayloadProjects } from "@/utils/payloadProjects";
 import { getPayloadTechnologies } from "@/utils/payloadTechnologies";
+import Footer from "@/component/Footer";
 
 export const metadata: Metadata = buildMetadata({
   title: SITE_TITLE_DEFAULT,
@@ -55,7 +56,7 @@ export default async function Home() {
       {/* <div className=" lg:hidden h-svh flex items-center justify-center">
       Mobile View is currently on Develop
     </div> */}
-      {/* <Footer /> */}
+      <Footer />
     </>
   );
 }
